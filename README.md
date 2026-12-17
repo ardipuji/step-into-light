@@ -48,9 +48,8 @@ Dikembangkan oleh **Ardi**
 
 ---
 #### Kredit
-* Aset dasar dan referensi tutorial oleh [Brackeys](https://github.com/Brackeys/first-game-in-godot).
+Aset dasar dan referensi tutorial oleh [Brackeys](https://github.com/Brackeys/first-game-in-godot).
 
----
 #### Lisensi
 Proyek ini menggunakan lisensi [MIT License](LICENSE).
 
