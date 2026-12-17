@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ccwqglyc8gdqc"]
+
+[ext_resource type="Script" uid="uid://doyqujfdcvj6c" path="res://scripts/pintu_cahaya.gd" id="1_bianl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_al7oc"]
+size = Vector2(8, 36)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_al7oc"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(8, 20, 1)
+gravity = Vector3(0, -40, 0)
+scale_max = 2.0
+color = Color(0.68856674, 0.68771636, 0, 1)
+
+[node name="PintuCahaya" type="Area2D" unique_id=893894402]
+collision_mask = 2
+script = ExtResource("1_bianl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1279439532]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_al7oc")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=988551705]
+position = Vector2(0, -14)
+amount = 25
+lifetime = 1.2
+trail_lifetime = 1.2
+process_material = SubResource("ParticleProcessMaterial_al7oc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1416299670]
+offset_left = -4.0
+offset_top = -36.0
+offset_right = 4.0
+color = Color(17.064165, 17.521503, 0, 0.19607843)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

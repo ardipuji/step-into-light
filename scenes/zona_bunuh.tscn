@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://btggkgg5v15ya"]
+
+[ext_resource type="Script" uid="uid://7p1l7omwunj2" path="res://scripts/zona_bunuh.gd" id="1_165cn"]
+
+[node name="zonaBunuh" type="Area2D" unique_id=267290736]
+collision_mask = 2
+script = ExtResource("1_165cn")
+
+[node name="Timer" type="Timer" parent="." unique_id=926788307]
+wait_time = 0.6
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

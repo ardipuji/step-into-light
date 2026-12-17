@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dxpltmf2g67lt"]
+
+[ext_resource type="Script" uid="uid://dk4qfy2qeyb8s" path="res://scripts/slime.gd" id="1_n6pvg"]
+[ext_resource type="Texture2D" uid="uid://b3mg8n522gm7x" path="res://assets/sprites/slime_green.png" id="1_p2gj0"]
+[ext_resource type="PackedScene" uid="uid://btggkgg5v15ya" path="res://scenes/zona_bunuh.tscn" id="2_n6pvg"]
+[ext_resource type="Script" uid="uid://br2ecpy1r2a2a" path="res://scripts/damage_slime.gd" id="4_pjw23"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjw23"]
+atlas = ExtResource("1_p2gj0")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2npkn"]
+atlas = ExtResource("1_p2gj0")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd6lc"]
+atlas = ExtResource("1_p2gj0")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gstla"]
+atlas = ExtResource("1_p2gj0")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_al7oc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjw23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2npkn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd6lc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gstla")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_al7oc"]
+size = Vector2(10, 14)
+
+[node name="Slime" type="Node2D" unique_id=1838354422]
+script = ExtResource("1_n6pvg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=104658438]
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_al7oc")
+autoplay = "default"
+frame = 2
+frame_progress = 0.52418405
+
+[node name="zonaBunuh" parent="." unique_id=267290736 instance=ExtResource("2_n6pvg")]
+position = Vector2(0, -12)
+script = ExtResource("4_pjw23")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="zonaBunuh" unique_id=1059973152]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_al7oc")
+
+[node name="RayCastKanan" type="RayCast2D" parent="." unique_id=443698823]
+position = Vector2(0, -7)
+target_position = Vector2(10, 0)
+
+[node name="RayCastKiri" type="RayCast2D" parent="." unique_id=553113460]
+position = Vector2(0, -7)
+target_position = Vector2(-10, 0)
