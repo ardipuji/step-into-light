@@ -39,12 +39,12 @@ Pilih salah satu cara di bawah ini:
 * Sebagian besar nama variabel, node, dan skrip di dalam proyek ini ditulis dalam Bahasa Indonesia.
 
 ---
-### :man_technologist: Author
+### Author
 
 Dikembangkan oleh **Ardi**
 
-- :email: **Email:** [hardipuji19@email.com](mailto:hardipuji19@email.com)
-- :link: **GitHub:** [@ardipuji](https://github.com/ardipuji)
+- **Email:** [hardipuji19@email.com](mailto:hardipuji19@email.com)
+- **GitHub:** [@ardipuji](https://github.com/ardipuji)
 
 ---
 ### Kredit
