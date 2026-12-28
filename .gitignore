@@ -6,3 +6,5 @@ export/
 builds/
 .DS_Store
 Thumbs.db
+build/
+.edit

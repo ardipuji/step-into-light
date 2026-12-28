@@ -1,17 +1,22 @@
-## Step Into Light
+<div align="center">
 
----
+# Step Into Light
+
 ![Banner Step Into Light](screenshots/banner.png)
 
 Game platformer 2D bergaya pixel art yang dibuat menggunakan Godot 4. Kumpulkan koin, hindari musuh (slime) dan jurang, lalu selesaikan setiap levelnya.
 
 ---
+</div>
+
 ### Yang Diperlukan
 * **Godot Engine 4** (disarankan versi 4.x yang sama atau lebih baru).
 * **Git** *(opsional, hanya diperlukan jika ingin mengambil proyek lewat terminal)*.
 
 ---
 ### Cara Pemasangan & Menjalankan
+
+> **Main Langsung:** Coba game ini di browser tanpa perlu install melalui [itch.io](https://ardipuji.itch.io/step-into-light).
 
 #### 1. Ambil File Proyek
 Pilih salah satu cara di bawah ini:
@@ -54,4 +59,6 @@ Aset dasar dan referensi tutorial oleh [Brackeys](https://github.com/Brackeys/fi
 Proyek ini menggunakan lisensi [MIT License](LICENSE).
 
 ---
+<div align="center">
 *Terbuka untuk saran, masukan, maupun peluang kolaborasi!*
+</div>

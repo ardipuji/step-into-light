@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://d3rk7lic2s3ya"]
+
+[ext_resource type="Script" uid="uid://c7ba4p2xora3p" path="res://scripts/menu_utama.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://cxybgipblweep" path="res://assets/ui/tema_utama.tres" id="2_tema"]
+[ext_resource type="PackedScene" uid="uid://dh2jl03yv1ku7" path="res://scenes/latar_menu.tscn" id="3_latar"]
+[ext_resource type="Texture2D" uid="uid://umnye7k2tg0d" path="res://assets/sprites/coin.png" id="5_koin"]
+[ext_resource type="PackedScene" uid="uid://cn45j5kflrk12" path="res://scenes/pemain.tscn" id="6_pemain"]
+[ext_resource type="FontFile" uid="uid://dp1s8vovhrfdu" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="7_bold"]
+[ext_resource type="FontFile" uid="uid://klt6qrsxhsio" path="res://assets/fonts/PixelOperator8.ttf" id="8_reg"]
+
+[node name="MenuUtama" type="Control" unique_id=2128895742]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_script")
+
+[node name="LatarMenu" parent="." unique_id=1097339812 instance=ExtResource("3_latar")]
+
+[node name="KoinMenu" type="Sprite2D" parent="." unique_id=44615068]
+unique_name_in_owner = true
+position = Vector2(481, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("5_koin")
+hframes = 12
+frame = 6
+
+[node name="PemainMenu" parent="." unique_id=931025730 instance=ExtResource("6_pemain")]
+unique_name_in_owner = true
+position = Vector2(226, 384)
+scale = Vector2(4, 4)
+
+[node name="Camera2D" type="Camera2D" parent="PemainMenu" unique_id=13475821]
+enabled = false
+
+[node name="Konten" type="Control" parent="." unique_id=2110361414]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BlokKanan" type="VBoxContainer" parent="Konten" unique_id=1231281321]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.09
+anchor_right = 1.0
+anchor_bottom = 0.92
+offset_left = -48.0
+offset_right = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Judul" type="Control" parent="Konten/BlokKanan" unique_id=330568571]
+custom_minimum_size = Vector2(0, 172)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LabelStep" type="Label" parent="Konten/BlokKanan/Judul" unique_id=1554829338]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -20.0
+offset_top = -12.320007
+offset_right = -20.0
+offset_bottom = 77.67999
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.105882354, 0.2, 0.7058824)
+theme_override_colors/font_outline_color = Color(0.05490196, 0.105882354, 0.2, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 9
+theme_override_constants/outline_size = 12
+theme_override_constants/shadow_outline_size = 5
+theme_override_fonts/font = ExtResource("7_bold")
+theme_override_font_sizes/font_size = 56
+text = "Step Into"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelLight" type="Label" parent="Konten/BlokKanan/Judul" unique_id=2092710031]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 131.0
+offset_top = 61.679993
+offset_right = 151.0
+offset_bottom = 151.68
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.68235296, 0.16862746, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.105882354, 0.2, 0.7058824)
+theme_override_colors/font_outline_color = Color(0.05490196, 0.105882354, 0.2, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 9
+theme_override_constants/outline_size = 12
+theme_override_constants/shadow_outline_size = 5
+theme_override_fonts/font = ExtResource("7_bold")
+theme_override_font_sizes/font_size = 56
+text = "LIGHT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TengahTombol" type="CenterContainer" parent="Konten/BlokKanan" unique_id=565523268]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TombolMulai" type="Button" parent="Konten/BlokKanan/TengahTombol" unique_id=717001054]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 92)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TombolEmas"
+theme_override_font_sizes/font_size = 42
+text = "START"
+
+[node name="JarakPetunjuk" type="Control" parent="Konten/BlokKanan" unique_id=900030915]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LabelPetunjuk" type="Label" parent="Konten/BlokKanan" unique_id=1362856579]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8117647, 0.8784314, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05490196, 0.105882354, 0.2, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("8_reg")
+theme_override_font_sizes/font_size = 20
+text = "Collect all coins
+to earn 3 stars!"
+horizontal_alignment = 1

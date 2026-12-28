@@ -1,0 +1,163 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" uid="uid://iikwcoij46gu" path="res://scripts/pilih_level.gd" id="1_script"]
+[ext_resource type="Theme" path="res://assets/ui/tema_utama.tres" id="2_tema"]
+[ext_resource type="PackedScene" path="res://scenes/latar_langit.tscn" id="3_latar"]
+[ext_resource type="Texture2D" uid="uid://go31mymk7ws0" path="res://assets/ui/bintang_isi.png" id="10_bintang"]
+[ext_resource type="FontFile" uid="uid://dp1s8vovhrfdu" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="11_bold"]
+[ext_resource type="FontFile" uid="uid://klt6qrsxhsio" path="res://assets/fonts/PixelOperator8.ttf" id="12_reg"]
+
+[node name="PilihLevel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_script")
+
+[node name="LatarLangit" parent="." instance=ExtResource("3_latar")]
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02745098, 0.05490196, 0.13333334, 0.46)
+
+[node name="Header" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_right = -28.0
+offset_bottom = 104.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="TombolKembali" type="Button" parent="Header"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 22.0
+offset_right = 178.0
+offset_bottom = 78.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 22
+text = "BACK"
+
+[node name="Judul" type="Label" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 8.0
+offset_right = 300.0
+offset_bottom = 94.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05490196, 0.105882354, 0.2, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.105882354, 0.2, 0.7058824)
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("11_bold")
+theme_override_font_sizes/font_size = 52
+text = "SELECT LEVEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InfoBintang" type="PanelContainer" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -228.0
+offset_top = 20.0
+offset_right = 0.0
+offset_bottom = 82.0
+grow_horizontal = 0
+theme_type_variation = &"PanelKecil"
+
+[node name="Isi" type="HBoxContainer" parent="Header/InfoBintang"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="IkonBintang" type="TextureRect" parent="Header/InfoBintang/Isi"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("10_bintang")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelTotalBintang" type="Label" parent="Header/InfoBintang/Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.8862745, 0.47843137, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.06, 0.13, 0.7)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("11_bold")
+theme_override_font_sizes/font_size = 28
+text = "0 / 15"
+vertical_alignment = 1
+
+[node name="DaftarScroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 104.0
+offset_right = -40.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="Pusat" type="CenterContainer" parent="DaftarScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Daftar" type="VBoxContainer" parent="DaftarScroll/Pusat"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Kaki" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -48.0
+offset_right = -24.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8117647, 0.8784314, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05490196, 0.105882354, 0.2, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("12_reg")
+theme_override_font_sizes/font_size = 18
+text = "Complete the previous level to unlock the next one!"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,159 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" uid="uid://b38brxh8bvsdh" path="res://scripts/pause_menu.gd" id="1_script"]
+[ext_resource type="Theme" path="res://assets/ui/tema_utama.tres" id="2_tema"]
+[ext_resource type="Texture2D" uid="uid://dfosu4jldiefw" path="res://assets/ui/ikon_jeda.png" id="3_ikon"]
+[ext_resource type="FontFile" uid="uid://dp1s8vovhrfdu" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="4_bold"]
+[ext_resource type="FontFile" uid="uid://klt6qrsxhsio" path="res://assets/fonts/PixelOperator8.ttf" id="5_reg"]
+
+[node name="MenuJeda" type="CanvasLayer"]
+process_mode = 3
+layer = 60
+script = ExtResource("1_script")
+
+[node name="Lapisan" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_tema")
+
+[node name="TombolJeda" type="Button" parent="Lapisan"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -92.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 88.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TombolIkon"
+
+[node name="Ikon" type="TextureRect" parent="Lapisan/TombolJeda"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_ikon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Overlay" type="Control" parent="Lapisan"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LatarGelap" type="ColorRect" parent="Lapisan/Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.019607844, 0.047058824, 0.11764706, 0.72)
+
+[node name="Pusat" type="CenterContainer" parent="Lapisan/Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Lapisan/Overlay/Pusat"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_type_variation = &"PanelGelap"
+
+[node name="Isi" type="MarginContainer" parent="Lapisan/Overlay/Pusat/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="Lapisan/Overlay/Pusat/Panel/Isi"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Judul" type="Label" parent="Lapisan/Overlay/Pusat/Panel/Isi/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8627451, 1)
+theme_override_colors/font_outline_color = Color(0.05490196, 0.105882354, 0.2, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.06, 0.13, 0.7)
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 54
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="SubJudul" type="Label" parent="Lapisan/Overlay/Pusat/Panel/Isi/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8117647, 0.8784314, 1, 1)
+theme_override_fonts/font = ExtResource("5_reg")
+theme_override_font_sizes/font_size = 22
+text = "Level 1  •  Game paused"
+horizontal_alignment = 1
+
+[node name="Jarak" type="Control" parent="Lapisan/Overlay/Pusat/Panel/Isi/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TombolLanjutkan" type="Button" parent="Lapisan/Overlay/Pusat/Panel/Isi/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TombolEmas"
+theme_override_font_sizes/font_size = 34
+text = "RESUME"
+
+[node name="TombolUlangi" type="Button" parent="Lapisan/Overlay/Pusat/Panel/Isi/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 34
+text = "RETRY"
+
+[node name="TombolMenuUtama" type="Button" parent="Lapisan/Overlay/Pusat/Panel/Isi/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 30
+text = "MAIN MENU"

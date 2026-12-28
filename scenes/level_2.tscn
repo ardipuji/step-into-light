@@ -5,13 +5,15 @@
 [ext_resource type="PackedScene" uid="uid://cn45j5kflrk12" path="res://scenes/pemain.tscn" id="3_que50"]
 [ext_resource type="PackedScene" uid="uid://btggkgg5v15ya" path="res://scenes/zona_bunuh.tscn" id="4_hey2k"]
 [ext_resource type="PackedScene" uid="uid://clgyf5g8mpon2" path="res://scenes/koin.tscn" id="5_172wr"]
-[ext_resource type="FontFile" uid="uid://klt6qrsxhsio" path="res://assets/fonts/PixelOperator8.ttf" id="6_g2hoc"]
 [ext_resource type="PackedScene" uid="uid://coc0cnmoo4uu7" path="res://scenes/platform.tscn" id="6_que50"]
 [ext_resource type="Texture2D" uid="uid://bgvcdeljqahgf" path="res://assets/sprites/darah.png" id="7_fldb1"]
 [ext_resource type="PackedScene" uid="uid://dxpltmf2g67lt" path="res://scenes/slime.tscn" id="7_hey2k"]
 [ext_resource type="PackedScene" uid="uid://ccwqglyc8gdqc" path="res://scenes/pintu_cahaya.tscn" id="8_guvtl"]
 [ext_resource type="FontFile" uid="uid://dp1s8vovhrfdu" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="10_172wr"]
 [ext_resource type="PackedScene" uid="uid://dpkjg03ooyk7e" path="res://scenes/level_3.tscn" id="11_hey2k"]
+[ext_resource type="PackedScene" path="res://scenes/papan_petunjuk.tscn" id="96_papanpetunjuk"]
+[ext_resource type="PackedScene" path="res://scenes/hud_bintang.tscn" id="98_hudbintang"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="99_menujeda"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("1_ne2mo")
@@ -241,7 +243,7 @@ position = Vector2(24, 40)
 
 [node name="Camera2D" type="Camera2D" parent="pemain" unique_id=18880622]
 position = Vector2(0, -6)
-zoom = Vector2(4, 4)
+zoom = Vector2(3.5, 3.5)
 limit_bottom = 120
 limit_smoothed = true
 position_smoothing_enabled = true
@@ -295,48 +297,27 @@ position = Vector2(392, 64)
 
 [node name="Tulisan" type="Node" parent="." unique_id=2139988542]
 
-[node name="Label2" type="Label" parent="Tulisan" unique_id=555484367]
-offset_left = 195.0
-offset_top = -5.0
-offset_right = 294.0
-offset_bottom = 10.0
-theme_override_colors/font_color = Color(0, 0, 0.39215687, 1)
-theme_override_fonts/font = ExtResource("6_g2hoc")
-theme_override_font_sizes/font_size = 8
-text = "Time your jump!"
+[node name="PapanPetunjuk" type="Node2D" parent="." unique_id=1961346053]
 
-[node name="Label4" type="Label" parent="Tulisan" unique_id=1143026457]
-offset_left = 455.0
-offset_top = 13.0
-offset_right = 573.0
-offset_bottom = 32.0
-theme_override_colors/font_color = Color(0, 0, 0.39215687, 1)
-theme_override_fonts/font = ExtResource("6_g2hoc")
-theme_override_font_sizes/font_size = 8
-text = "Avoid Monster."
-autowrap_mode = 2
+[node name="Papan1" parent="PapanPetunjuk" unique_id=179750795 instance=ExtResource("96_papanpetunjuk")]
+position = Vector2(118, 48)
+teks = "Time your jump!"
+lebar_teks = 128.0
 
-[node name="Label6" type="Label" parent="Tulisan" unique_id=735162314]
-offset_left = 673.0
-offset_top = -41.0
-offset_right = 791.0
-offset_bottom = -22.0
-theme_override_colors/font_color = Color(0, 0, 0.39215687, 1)
-theme_override_fonts/font = ExtResource("6_g2hoc")
-theme_override_font_sizes/font_size = 8
-text = "Jump up through"
-autowrap_mode = 2
+[node name="Papan2" parent="PapanPetunjuk" unique_id=171005794 instance=ExtResource("96_papanpetunjuk")]
+position = Vector2(360, 48)
+teks = "Avoid Monster."
+lebar_teks = 122.0
 
-[node name="Label5" type="Label" parent="Tulisan" unique_id=303990638]
-offset_left = 565.0
-offset_top = -190.0
-offset_right = 683.0
-offset_bottom = -171.0
-theme_override_colors/font_color = Color(0, 0, 0.39215687, 1)
-theme_override_fonts/font = ExtResource("6_g2hoc")
-theme_override_font_sizes/font_size = 8
-text = "Next level!"
-autowrap_mode = 2
+[node name="Papan3" parent="PapanPetunjuk" unique_id=2010339387 instance=ExtResource("96_papanpetunjuk")]
+position = Vector2(680, 48)
+teks = "Jump up through"
+lebar_teks = 130.0
+
+[node name="Papan4" parent="PapanPetunjuk" unique_id=1483883174 instance=ExtResource("96_papanpetunjuk")]
+position = Vector2(632, -128)
+teks = "Next level!"
+lebar_teks = 95.0
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1705132678]
 visible = false
@@ -363,6 +344,8 @@ theme_override_constants/shadow_outline_size = 2
 theme_override_fonts/font = ExtResource("10_172wr")
 theme_override_font_sizes/font_size = 8
 text = "Coins: 0"
+
+[node name="HudBintang" parent="HUD" unique_id=558268105 instance=ExtResource("98_hudbintang")]
 
 [node name="efek_damage" type="ColorRect" parent="HUD" unique_id=907844530]
 anchors_preset = 15
@@ -399,3 +382,5 @@ vertical_alignment = 1
 [node name="PintuCahaya" parent="." unique_id=893894402 instance=ExtResource("8_guvtl")]
 position = Vector2(567, -128)
 level_berikutnya = ExtResource("11_hey2k")
+
+[node name="MenuJeda" parent="." unique_id=1568205225 instance=ExtResource("99_menujeda")]

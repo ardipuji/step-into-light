@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://trbvia2njsr4"]
+
+[ext_resource type="Texture2D" uid="uid://c8tpnn4qy3qbr" path="res://assets/sprites/world_tileset.png" id="1_4y2he"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f6cka"]
+size = Vector2(16, 16)
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=696560068]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1716794317]
+light_mask = 2
+shape = SubResource("RectangleShape2D_f6cka")
+
+[node name="WorldTileset" type="Sprite2D" parent="CollisionShape2D" unique_id=548814402]
+texture = ExtResource("1_4y2he")
+region_enabled = true
+region_rect = Rect2(112, 64, 16, 16)

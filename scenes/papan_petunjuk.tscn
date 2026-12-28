@@ -1,0 +1,71 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/papan_petunjuk.gd" id="1_skrip"]
+[ext_resource type="Texture2D" uid="uid://c8tpnn4qy3qbr" path="res://assets/sprites/world_tileset.png" id="2_tex"]
+[ext_resource type="FontFile" uid="uid://dp1s8vovhrfdu" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="3_font"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_deteksi"]
+radius = 56.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gelembung"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.972549, 0.8784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05490196, 0.105882354, 0.2, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="PapanPetunjuk" type="Node2D"]
+script = ExtResource("1_skrip")
+teks = "Tip"
+lebar_teks = 88.0
+radius_deteksi = 56.0
+
+[node name="Papan" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2_tex")
+region_enabled = true
+region_rect = Rect2(128, 48, 16, 16)
+
+[node name="Area2D" type="Area2D" parent="."]
+monitorable = false
+collision_mask = 2
+
+[node name="Bentuk" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_deteksi")
+
+[node name="Ekor" type="Polygon2D" parent="."]
+visible = false
+z_index = 60
+position = Vector2(0, -24)
+color = Color(1, 0.972549, 0.8784314, 1)
+polygon = PackedVector2Array(-5, 0, 5, 0, 0, 6)
+
+[node name="Gelembung" type="PanelContainer" parent="."]
+visible = false
+z_index = 60
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gelembung")
+
+[node name="Label" type="Label" parent="Gelembung"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627451, 0.13333334, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 8
+text = "Tip"
+autowrap_mode = 3

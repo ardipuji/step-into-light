@@ -3,6 +3,8 @@ extends Node
 var score = 0
 var nyawa = 3
 var kebal = false
+# Total koin yang ada di level ini (dihitung otomatis saat level dimulai)
+var total_koin = 0
 
 @onready var hud = $"../HUD"
 @onready var bar_darah = $"../HUD/BarDarah"
@@ -21,6 +23,14 @@ func _ready():
 	hud.show()
 	if label_game_over:
 		label_game_over.hide()
+	total_koin = hitung_total_koin()
+
+# Hitung jumlah koin di node "Koin" milik level (sebelum ada koin yang terambil)
+func hitung_total_koin() -> int:
+	var wadah_koin = get_parent().get_node_or_null("Koin")
+	if wadah_koin == null:
+		return 0
+	return wadah_koin.get_child_count()
 	
 # Fungsi tambah score
 func tambah_score():

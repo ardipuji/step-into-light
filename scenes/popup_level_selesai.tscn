@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://dehdygey3yxww"]
+
+[ext_resource type="Script" uid="uid://dkesjvoo840rs" path="res://scripts/popup_level_selesai.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://cxybgipblweep" path="res://assets/ui/tema_utama.tres" id="2_tema"]
+[ext_resource type="Texture2D" uid="uid://umnye7k2tg0d" path="res://assets/sprites/coin.png" id="3_koin"]
+[ext_resource type="Texture2D" uid="uid://cp3flc72a2rui" path="res://assets/ui/bintang_kosong.png" id="4_bintang"]
+[ext_resource type="FontFile" uid="uid://dp1s8vovhrfdu" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="5_bold"]
+[ext_resource type="FontFile" uid="uid://klt6qrsxhsio" path="res://assets/fonts/PixelOperator8.ttf" id="6_reg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_koin"]
+atlas = ExtResource("3_koin")
+region = Rect2(96, 0, 16, 16)
+
+[node name="PopupLevelSelesai" type="CanvasLayer" unique_id=1978570147]
+process_mode = 3
+layer = 100
+script = ExtResource("1_script")
+
+[node name="Lapisan" type="Control" parent="." unique_id=975077305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_tema")
+
+[node name="LatarGelap" type="ColorRect" parent="Lapisan" unique_id=65611399]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.019607844, 0.047058824, 0.11764706, 0.74)
+
+[node name="Pusat" type="CenterContainer" parent="Lapisan" unique_id=1599132883]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Lapisan/Pusat" unique_id=1245237771]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme_type_variation = &"PanelGelap"
+
+[node name="Isi" type="MarginContainer" parent="Lapisan/Pusat/Panel" unique_id=2060824857]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Lapisan/Pusat/Panel/Isi" unique_id=1159515855]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="LabelJudul" type="Label" parent="Lapisan/Pusat/Panel/Isi/VBox" unique_id=1362048454]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8862745, 0.47843137, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.06, 0.13, 0.7)
+theme_override_colors/font_outline_color = Color(0.05490196, 0.105882354, 0.2, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 46
+text = "LEVEL COMPLETE!"
+horizontal_alignment = 1
+
+[node name="LabelSubJudul" type="Label" parent="Lapisan/Pusat/Panel/Isi/VBox" unique_id=1402857050]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8117647, 0.8784314, 1, 1)
+theme_override_fonts/font = ExtResource("6_reg")
+theme_override_font_sizes/font_size = 24
+text = "LEVEL 1"
+horizontal_alignment = 1
+
+[node name="JarakAtas" type="Control" parent="Lapisan/Pusat/Panel/Isi/VBox" unique_id=1402102557]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BarisKoin" type="HBoxContainer" parent="Lapisan/Pusat/Panel/Isi/VBox" unique_id=1252184618]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="IkonKoin" type="TextureRect" parent="Lapisan/Pusat/Panel/Isi/VBox/BarisKoin" unique_id=90922818]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_koin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelKoin" type="Label" parent="Lapisan/Pusat/Panel/Isi/VBox/BarisKoin" unique_id=529446480]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8627451, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.06, 0.13, 0.7)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 30
+text = "Coins: 0 / 0"
+vertical_alignment = 1
+
+[node name="LabelPersen" type="Label" parent="Lapisan/Pusat/Panel/Isi/VBox" unique_id=430478802]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7372549, 0.8156863, 0.9411765, 1)
+theme_override_fonts/font = ExtResource("6_reg")
+theme_override_font_sizes/font_size = 22
+text = "0% coins collected"
+horizontal_alignment = 1
+
+[node name="BarisBintang" type="HBoxContainer" parent="Lapisan/Pusat/Panel/Isi/VBox" unique_id=393933161]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Bintang1" type="TextureRect" parent="Lapisan/Pusat/Panel/Isi/VBox/BarisBintang" unique_id=490733068]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_bintang")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bintang2" type="TextureRect" parent="Lapisan/Pusat/Panel/Isi/VBox/BarisBintang" unique_id=296930760]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_bintang")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bintang3" type="TextureRect" parent="Lapisan/Pusat/Panel/Isi/VBox/BarisBintang" unique_id=1642902728]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_bintang")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelPesan" type="Label" parent="Lapisan/Pusat/Panel/Isi/VBox" unique_id=115585176]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8117647, 0.8784314, 1, 1)
+theme_override_fonts/font = ExtResource("6_reg")
+theme_override_font_sizes/font_size = 22
+text = "Collect all coins for 3 stars!"
+horizontal_alignment = 1
+
+[node name="JarakBawah" type="Control" parent="Lapisan/Pusat/Panel/Isi/VBox" unique_id=1162590350]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BarisTombol" type="HBoxContainer" parent="Lapisan/Pusat/Panel/Isi/VBox" unique_id=1718948513]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TombolLanjut" type="Button" parent="Lapisan/Pusat/Panel/Isi/VBox/BarisTombol" unique_id=1209067273]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 76)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TombolEmas"
+theme_override_font_sizes/font_size = 34
+text = "NEXT"
+
+[node name="TombolUlangi" type="Button" parent="Lapisan/Pusat/Panel/Isi/VBox/BarisTombol" unique_id=1499103574]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 76)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 34
+text = "RETRY"
+
+[node name="TombolMenuUtama" type="Button" parent="Lapisan/Pusat/Panel/Isi/VBox/BarisTombol" unique_id=65522844]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(248, 76)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 26
+text = "MAIN MENU"
