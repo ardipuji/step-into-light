@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://ccwqglyc8gdqc" path="res://scenes/pintu_cahaya.tscn" id="8_guvtl"]
 [ext_resource type="FontFile" uid="uid://dp1s8vovhrfdu" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="10_172wr"]
 [ext_resource type="PackedScene" uid="uid://dpkjg03ooyk7e" path="res://scenes/level_3.tscn" id="11_hey2k"]
+[ext_resource type="PackedScene" uid="uid://bwnp4fhaclbx5" path="res://scenes/mobile_control.tscn" id="12_guvtl"]
+[ext_resource type="Script" uid="uid://dm8cpj2jl4uhj" path="res://scenes/mobile_control.gd" id="13_igmy8"]
 [ext_resource type="PackedScene" path="res://scenes/papan_petunjuk.tscn" id="96_papanpetunjuk"]
 [ext_resource type="PackedScene" path="res://scenes/hud_bintang.tscn" id="98_hudbintang"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="99_menujeda"]
@@ -304,11 +306,6 @@ position = Vector2(118, 48)
 teks = "Time your jump!"
 lebar_teks = 128.0
 
-[node name="Papan2" parent="PapanPetunjuk" unique_id=171005794 instance=ExtResource("96_papanpetunjuk")]
-position = Vector2(360, 48)
-teks = "Avoid Monster."
-lebar_teks = 122.0
-
 [node name="Papan3" parent="PapanPetunjuk" unique_id=2010339387 instance=ExtResource("96_papanpetunjuk")]
 position = Vector2(680, 48)
 teks = "Jump up through"
@@ -378,6 +375,9 @@ theme_override_font_sizes/font_size = 32
 text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="MobileControl" parent="HUD" unique_id=628321821 instance=ExtResource("12_guvtl")]
+script = ExtResource("13_igmy8")
 
 [node name="PintuCahaya" parent="." unique_id=893894402 instance=ExtResource("8_guvtl")]
 position = Vector2(567, -128)

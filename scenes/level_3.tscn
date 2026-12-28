@@ -10,7 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://bgvcdeljqahgf" path="res://assets/sprites/darah.png" id="9_ema3p"]
 [ext_resource type="PackedScene" uid="uid://ccwqglyc8gdqc" path="res://scenes/pintu_cahaya.tscn" id="9_vcx5n"]
 [ext_resource type="PackedScene" uid="uid://dmgli385wtpxs" path="res://scenes/level_4.tscn" id="10_56dhn"]
+[ext_resource type="PackedScene" uid="uid://bwnp4fhaclbx5" path="res://scenes/mobile_control.tscn" id="12_5xqnf"]
 [ext_resource type="FontFile" uid="uid://dp1s8vovhrfdu" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="12_ax3dk"]
+[ext_resource type="Script" uid="uid://dm8cpj2jl4uhj" path="res://scenes/mobile_control.gd" id="13_una4e"]
 [ext_resource type="PackedScene" path="res://scenes/papan_petunjuk.tscn" id="96_papanpetunjuk"]
 [ext_resource type="PackedScene" path="res://scenes/hud_bintang.tscn" id="98_hudbintang"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="99_menujeda"]
@@ -441,6 +443,9 @@ theme_override_font_sizes/font_size = 32
 text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="MobileControl" parent="HUD" unique_id=628321821 instance=ExtResource("12_5xqnf")]
+script = ExtResource("13_una4e")
 
 [node name="PintuCahaya" parent="." unique_id=893894402 instance=ExtResource("9_vcx5n")]
 position = Vector2(1098, 0)

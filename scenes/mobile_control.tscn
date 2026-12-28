@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bwnp4fhaclbx5"]
+
+[ext_resource type="Script" uid="uid://bjdft0vt216n0" path="res://scripts/mobile_control.gd" id="1_fiqgl"]
+[ext_resource type="Texture2D" uid="uid://dqhv4kw8o3sgh" path="res://assets/ui/control_button.png" id="2_a1hw4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t16vf"]
+atlas = ExtResource("2_a1hw4")
+region = Rect2(9, 198, 14, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wln1f"]
+atlas = ExtResource("2_a1hw4")
+region = Rect2(72, 199, 16, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01ao0"]
+atlas = ExtResource("2_a1hw4")
+region = Rect2(9, 174, 14, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65yt6"]
+atlas = ExtResource("2_a1hw4")
+region = Rect2(72, 175, 16, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5e3pk"]
+atlas = ExtResource("2_a1hw4")
+region = Rect2(9, 222, 14, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wdnp"]
+atlas = ExtResource("2_a1hw4")
+region = Rect2(72, 223, 16, 12)
+
+[node name="MobileControl" type="Control" unique_id=628321821]
+modulate = Color(1, 1, 1, 0.88235295)
+layout_mode = 3
+anchor_right = 0.25
+anchor_bottom = 0.25
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fiqgl")
+
+[node name="KiriBawah" type="Control" parent="." unique_id=532425557]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="BtnRight" type="TouchScreenButton" parent="KiriBawah" unique_id=653733758]
+position = Vector2(54, 1)
+scale = Vector2(2, 2)
+texture_normal = SubResource("AtlasTexture_t16vf")
+texture_pressed = SubResource("AtlasTexture_wln1f")
+action = "gerak_kanan"
+
+[node name="BtnLeft" type="TouchScreenButton" parent="KiriBawah" unique_id=751742584]
+position = Vector2(15, 1)
+scale = Vector2(2, 2)
+texture_normal = SubResource("AtlasTexture_01ao0")
+texture_pressed = SubResource("AtlasTexture_65yt6")
+action = "gerak_kiri"
+
+[node name="KananBawah" type="Control" parent="." unique_id=796500376]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="BtnJump" type="TouchScreenButton" parent="KananBawah" unique_id=1944941523]
+position = Vector2(-5, 1)
+scale = Vector2(2, 2)
+texture_normal = SubResource("AtlasTexture_5e3pk")
+texture_pressed = SubResource("AtlasTexture_4wdnp")
+action = "lompat"
