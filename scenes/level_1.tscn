@@ -312,6 +312,8 @@ text = "Coins: 0"
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -864.0
+offset_bottom = -486.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -321,10 +323,8 @@ color = Color(1, 0, 0, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -432.5
-offset_top = -232.0
-offset_right = -432.5
-offset_bottom = -232.0
+offset_right = -864.0
+offset_bottom = -486.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
@@ -341,6 +341,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MobileControl" parent="HUD" unique_id=628321821 instance=ExtResource("10_7gny6")]
+offset_left = 0.5
+offset_top = 0.5
+offset_right = 0.5
+offset_bottom = 0.5
 
 [node name="PintuCahaya" parent="." unique_id=893894402 instance=ExtResource("8_15mv3")]
 position = Vector2(505, 47)

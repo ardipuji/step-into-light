@@ -28,7 +28,6 @@ AudioUI="*res://scripts/audio_ui.gd"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [input]
 

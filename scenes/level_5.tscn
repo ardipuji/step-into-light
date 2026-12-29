@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://ccwqglyc8gdqc" path="res://scenes/pintu_cahaya.tscn" id="11_ishhe"]
 [ext_resource type="PackedScene" uid="uid://trbvia2njsr4" path="res://scenes/balok.tscn" id="12_e4ab4"]
 [ext_resource type="PackedScene" uid="uid://bwnp4fhaclbx5" path="res://scenes/mobile_control.tscn" id="12_jwrea"]
-[ext_resource type="Script" uid="uid://dm8cpj2jl4uhj" path="res://scenes/mobile_control.gd" id="13_ls1u8"]
 [ext_resource type="PackedScene" path="res://scenes/papan_petunjuk.tscn" id="96_papanpetunjuk"]
 [ext_resource type="PackedScene" path="res://scenes/hud_bintang.tscn" id="98_hudbintang"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="99_menujeda"]
@@ -366,17 +365,25 @@ position = Vector2(-296, -176)
 teks = "Next level!"
 lebar_teks = 95.0
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1705132678]
+[node name="PintuCahaya" parent="." unique_id=893894402 instance=ExtResource("11_ishhe")]
+position = Vector2(-362, -192)
+
+[node name="balok" parent="." unique_id=1312538510 instance=ExtResource("12_e4ab4")]
+position = Vector2(55, 39)
+
+[node name="MenuJeda" parent="." unique_id=907223444 instance=ExtResource("99_menujeda")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1796197183]
 visible = false
 scale = Vector2(4, 4)
 transform = Transform2D(4, 0, 0, 4, 0, 0)
 
-[node name="BarDarah" type="Sprite2D" parent="HUD" unique_id=2111537852]
+[node name="BarDarah" type="Sprite2D" parent="HUD" unique_id=782570210]
 position = Vector2(20.5, 11.25)
 texture = ExtResource("9_vds1t")
 vframes = 7
 
-[node name="LabelScore" type="Label" parent="HUD" unique_id=1675084720]
+[node name="LabelScore" type="Label" parent="HUD" unique_id=677635966]
 offset_left = 8.25
 offset_top = 18.0
 offset_right = 67.25
@@ -392,25 +399,25 @@ theme_override_fonts/font = ExtResource("10_5bvhu")
 theme_override_font_sizes/font_size = 8
 text = "Coins: 0"
 
-[node name="HudBintang" parent="HUD" unique_id=1452337425 instance=ExtResource("98_hudbintang")]
+[node name="HudBintang" parent="HUD" unique_id=1816916099 instance=ExtResource("98_hudbintang")]
 
-[node name="efek_damage" type="ColorRect" parent="HUD" unique_id=1327150496]
+[node name="efek_damage" type="ColorRect" parent="HUD" unique_id=1097838884]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -864.0
+offset_bottom = -486.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0, 0, 0)
 
-[node name="tulisan_game_over" type="Label" parent="HUD" unique_id=1445151195]
+[node name="tulisan_game_over" type="Label" parent="HUD" unique_id=427953030]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -432.5
-offset_top = -232.0
-offset_right = -432.5
-offset_bottom = -232.0
+offset_right = -864.0
+offset_bottom = -486.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
@@ -427,12 +434,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MobileControl" parent="HUD" unique_id=628321821 instance=ExtResource("12_jwrea")]
-script = ExtResource("13_ls1u8")
-
-[node name="PintuCahaya" parent="." unique_id=893894402 instance=ExtResource("11_ishhe")]
-position = Vector2(-362, -192)
-
-[node name="balok" parent="." unique_id=1312538510 instance=ExtResource("12_e4ab4")]
-position = Vector2(55, 39)
-
-[node name="MenuJeda" parent="." unique_id=907223444 instance=ExtResource("99_menujeda")]
+offset_left = 0.5
+offset_top = 0.5
+offset_right = 0.5
+offset_bottom = 0.5
