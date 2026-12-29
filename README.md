@@ -2,63 +2,68 @@
 
 # Step Into Light
 
-![Banner Step Into Light](screenshots/banner.png)
+![Step Into Light Banner](screenshots/banner.png)
 
-Game platformer 2D bergaya pixel art yang dibuat menggunakan Godot 4. Kumpulkan koin, hindari musuh (slime) dan jurang, lalu selesaikan setiap levelnya.
+A 2D pixel art platformer game built with Godot 4. Collect coins, avoid slimes and gaps, and complete every level.
 
 ---
 </div>
 
-### Yang Diperlukan
-* **Godot Engine 4** (disarankan versi 4.x yang sama atau lebih baru).
-* **Git** *(opsional, hanya diperlukan jika ingin mengambil proyek lewat terminal)*.
+### Requirements
+- **Godot Engine 4** (version 4.x or newer is recommended).
+- **Git** *(optional, only needed if you want to clone the repository via terminal)*.
 
 ---
-### Cara Pemasangan & Menjalankan
 
-> **Main Langsung:** Coba game ini di browser tanpa perlu install melalui [itch.io](https://ardipuji.itch.io/step-into-light).
+### Installation & How to Run
 
-#### 1. Ambil File Proyek
-Pilih salah satu cara di bawah ini:
-* **Cara Mudah (Download ZIP):**
-  1. Di halaman GitHub repository ini, klik tombol hijau **Code**.
-  2. Pilih **Download ZIP**.
-  3. Setelah selesai diunduh, ekstrak file ZIP tersebut ke folder yang kamu inginkan.
-* **Lewat Terminal (Git):**
-  ```bash
-  git clone https://github.com/ardipuji/step-into-light.git
-  ```
+> **Play Now:** Try the game directly in your browser without any installation on [itch.io](https://ardipuji.itch.io/step-into-light).
 
-#### 2. Buka Proyek di Godot
-1. Jalankan aplikasi **Godot Engine 4** (akan muncul jendela **Project Manager**).
-2. Klik tombol **Import** di bagian atas.
-3. Klik **Browse**, lalu masuk ke folder proyek hasil ekstrak/clone tadi.
-4. Pilih file **`project.godot`**, lalu klik **Open**.
-5. Klik tombol **Import & Edit** dan tunggu beberapa detik hingga editor selesai memuat aset.
+#### 1. Get the Project Files
+Choose one of the following methods:
+- **Easy Way (Download ZIP):**
+  1. On this GitHub repository page, click the green **Code** button.
+  2. Select **Download ZIP**.
+  3. Extract the downloaded ZIP file to a folder of your choice.
+- **Via Terminal (Git):**
+  <pre><code>git clone https://github.com/ardipuji/step-into-light.git</code></pre>
 
-#### 3. Mainkan Game
-* Tekan tombol **F5** pada keyboard (atau klik ikon **Play** di pojok kanan atas editor) untuk mulai bermain.
+#### 2. Open the Project in Godot
+1. Launch **Godot Engine 4** (the **Project Manager** window will open).
+2. Click the **Import** button at the top.
+3. Click **Browse**, then navigate to the extracted or cloned project folder.
+4. Select the **`project.godot`** file and click **Open**.
+5. Click **Import & Edit**, then wait a few seconds for the editor to finish loading the assets.
 
----
-### Catatan
-* Sebagian besar nama variabel, node, dan skrip di dalam proyek ini ditulis dalam Bahasa Indonesia.
+#### 3. Play the Game
+- Press **F5** on your keyboard (or click the **Play** icon in the top-right corner of the editor) to start playing.
 
 ---
+
+### Notes
+- Most variable names, nodes, and scripts in this project are written in Indonesian.
+
+---
+
 ### Author
 
-Dikembangkan oleh **Ardi**
+Developed by **Ardi**
 
-- **Email:** [hardipuji19@email.com](mailto:hardipuji19@email.com)
+- **Email:** [hardipuji19@gmail.com](mailto:hardipuji19@gmail.com)
 - **GitHub:** [@ardipuji](https://github.com/ardipuji)
 
 ---
-### Kredit
-Aset dasar dan referensi tutorial oleh [Brackeys](https://github.com/Brackeys/first-game-in-godot).
 
-### Lisensi
-Proyek ini menggunakan lisensi [MIT License](LICENSE).
+### Credits
+Base assets and tutorial reference by [Brackeys](https://github.com/Brackeys/first-game-in-godot).
+
+### License
+This project is licensed under the [MIT License](LICENSE).
 
 ---
+
 <div align="center">
-*Terbuka untuk saran, masukan, maupun peluang kolaborasi!*
+
+*Open to feedback, suggestions, and collaboration opportunities!*
+
 </div>
