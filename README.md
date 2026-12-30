@@ -49,7 +49,7 @@ Choose one of the following methods:
 
 Developed by **Ardi**
 
-- **Email:** [hardipuji19@gmail.com](mailto:hardipuji19@gmail.com)
+- **Email:** [ardipuji.dev@gmail.com](mailto:ardipuji.dev@gmail.com)
 - **GitHub:** [@ardipuji](https://github.com/ardipuji)
 
 ---
